@@ -1,0 +1,120 @@
+
+/* SCRATCH PAGE — LUXURY EDITORIAL STYLE */
+
+body {
+    margin: 0;
+    background-color: #f5f0e8;
+    color: #30251f;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+}
+
+.scratch-header {
+    background-color: #30251f;
+    color: #f5f0e8;
+    padding: 22px;
+    text-align: center;
+}
+
+.scratch-header a {
+    color: #e3c99a;
+    text-decoration: none;
+    margin: 0 14px;
+    font-family: Arial, sans-serif;
+}
+
+.scratch-header a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.scratch-hero {
+    background-color: #e8dccb;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.scratch-hero h1 {
+    font-size: 42px;
+    letter-spacing: 2px;
+}
+
+.content-card {
+    background-color: #fffdf9;
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 35px;
+    border: 1px solid #dfcfb8;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(48, 37, 31, 0.07);
+}
+
+.content-card h2 {
+    color: #8b6745;
+}
+
+.feature-image {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    margin: 25px auto;
+    border-radius: 10px;
+}
+
+.brand-box {
+    background-color: #f1e7d9;
+    padding: 22px;
+    margin: 18px 0;
+    border-left: 4px solid #b18a58;
+    border-radius: 5px;
+}
+
+.video-container,
+.tableau-container {
+    width: 100%;
+    margin: 25px auto;
+}
+
+.video-container iframe,
+.tableau-container iframe {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+}
+
+.video-container iframe {
+    aspect-ratio: 16 / 9;
+    height: auto;
+}
+
+.tableau-container iframe {
+    min-height: 600px;
+}
+
+.closing-card {
+    background-color: #30251f;
+    color: #f5f0e8;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 50px;
+}
+
+.closing-card a {
+    color: #e3c99a;
+}
+
+@media (max-width: 700px) {
+    .content-card {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .scratch-hero h1 {
+        font-size: 30px;
+    }
+
+    .scratch-header a {
+        display: inline-block;
+        margin: 6px;
+    }
+}
