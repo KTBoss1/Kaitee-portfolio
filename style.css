@@ -1,0 +1,200 @@
+
+/* KAITEE THOMPSON - PERSONAL PORTFOLIO */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8f5ef;
+    color: #302820;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #e5ded2;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: bold;
+    color: #302820;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #574b40;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: #b18b56;
+}
+
+.hero {
+    text-align: center;
+    padding: 120px 10% 130px;
+    background-color: #eee7dc;
+}
+
+.eyebrow {
+    color: #a17d4c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    margin-bottom: 25px;
+}
+
+h1 em, h2 em {
+    color: #a17d4c;
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 0 auto 35px;
+    color: #70665c;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.button {
+    padding: 13px 25px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.button-dark {
+    background-color: #302820;
+    color: white;
+}
+
+.button-outline {
+    border: 1px solid #302820;
+    color: #302820;
+}
+
+.intro {
+    max-width: 760px;
+    margin: auto;
+    padding: 100px 30px;
+    text-align: center;
+}
+
+.intro h2, .closing h2 {
+    font-size: 43px;
+    margin-bottom: 25px;
+}
+
+.intro p:last-child {
+    color: #70665c;
+}
+
+.highlights {
+    display: flex;
+    gap: 25px;
+    padding: 40px 8% 100px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.highlight-card {
+    background-color: #fffdf9;
+    padding: 35px;
+    flex: 1 1 220px;
+    max-width: 350px;
+    border: 1px solid #e9e1d5;
+}
+
+.highlight-card span {
+    color: #b18b56;
+    font-size: 13px;
+}
+
+.highlight-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.highlight-card p {
+    color: #70665c;
+    font-size: 14px;
+}
+
+.closing {
+    text-align: center;
+    padding: 90px 20px;
+    background-color: #eee7dc;
+}
+
+.text-link {
+    color: #a17d4c;
+    text-decoration: none;
+    border-bottom: 1px solid #a17d4c;
+    padding-bottom: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 12px;
+    color: #817568;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 80px 7%;
+    }
+
+    .highlights {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .highlight-card {
+        width: 100%;
+    }
+}
