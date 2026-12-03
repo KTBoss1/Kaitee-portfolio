@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Idea Lab | Kaitee Thompson</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: #f5f0e8;
+            color: #30251f;
+        }
+
+        header {
+            background: #30251f;
+            color: #f5f0e8;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header a {
+            color: #e3c99a;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .intro, .generator, .result {
+            background: #fffdf9;
+            border: 1px solid #dfcfb8;
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(48, 37, 31, 0.07);
+        }
+
+        h1, h2 {
+            color: #8b6745;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #c8b69e;
+            border-radius: 7px;
+            background: white;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 16px;
+            background: #30251f;
+            color: #e3c99a;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #654b36;
+        }
+
+        .result {
+            display: none;
+            border-left: 5px solid #b18a58;
+        }
+
+        .result h2 {
+            margin-top: 0;
+        }
+
+        .result p {
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #766657;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>THE BUSINESS IDEA LAB</h1>
+        <p>Dream it. Develop it. Launch it.</p>
+        <a href="index.html">← Back to Portfolio</a>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Your next big idea starts here.</h2>
+            <p>
+                Every successful business begins with an idea.
+                Choose your interests, audience, and budget to
+                discover a business concept you could explore.
+            </p>
+        </section>
+
+        <section class="generator">
+            <h2>Create Your Business Concept</h2>
+
+            <label for="category">What are you interested in?</label>
+            <select id="category">
+                <option value="fashion">Fashion & Accessories</option>
+                <option value="beauty">Beauty & Self-Care</option>
+                <option value="technology">Technology</option>
+                <option value="food">Food & Lifestyle</option>
+                <option value="education">Education & Community</option>
+            </select>
+
+            <label for="audience">Who would you like to serve?</label>
+            <select id="audience">
+                <option value="students">College Students</option>
+                <option value="young">Young Entrepreneurs</option>
+                <option value="families">Families</option>
+                <option value="professionals">Working Professionals</option>
+            </select>
+
+            <label for="budget">What's your starting budget?</label>
+            <select id="budget">
+                <option value="low">Under $100</option>
+                <option value="medium">$100–$500</option>
+                <option value="high">$500–$1,000</option>
+            </select>
+
+            <button onclick="generateIdea()">GENERATE MY BUSINESS IDEA ✨</button>
+        </section>
+
+        <section class="result" id="result" aria-live="polite">
+            <h2 id="ideaTitle"></h2>
+            <p id="ideaDescription"></p>
+            <p><strong>Target market:</strong> <span id="ideaAudience"></span></p>
+            <p><strong>Startup approach:</strong> <span id="ideaBudget"></span></p>
+            <p><strong>First step:</strong> <span id="ideaStep"></span></p>
+            <button onclick="generateIdea()">Generate Another Idea</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Created by Kaitee Thompson | Entrepreneurial Management</p>
+    </footer>
+
+    <script>
+        const ideas = {
+            fashion: [
+                {
+                    title: "The Everyday Edit",
+                    description: "A curated accessory brand offering affordable statement pieces and customizable style bundles.",
+                    step: "Research five trending accessories and ask potential customers which they would buy."
+                },
+                {
+                    title: "Style Swap Studio",
+                    description: "A community-based platform where people trade, resell, and discover pre-loved fashion.",
+                    step: "Organize a small clothing swap and test customer interest."
+                }
+            ],
+            beauty: [
+                {
+                    title: "Glow on the Go",
+                    description: "A portable self-care kit brand designed to make everyday beauty routines easier.",
+                    step: "Create a sample kit and ask ten people to test the concept."
+                },
+                {
+                    title: "Personalized Beauty Box",
+                    description: "A customizable beauty subscription featuring products selected around individual preferences.",
+                    step: "Create a sample product bundle and gather feedback."
+                }
+            ],
+            technology: [
+                {
+                    title: "Campus Connect",
+                    description: "A digital platform that helps college students find events, opportunities, and collaborators.",
+                    step: "Interview five students about what campus information they struggle to find."
+                },
+                {
+                    title: "Smart Start Planner",
+                    description: "A simple digital planning tool that helps new entrepreneurs organize their goals and tasks.",
+                    step: "Build a basic prototype and ask aspiring founders to try it."
+                }
+            ],
+            food: [
+                {
+                    title: "The Mini Market",
+                    description: "A curated snack and treat business offering themed boxes for students and busy professionals.",
+                    step: "Design one sample box and calculate its ingredient and packaging costs."
+                },
+                {
+                    title: "Sunday Supper Club",
+                    description: "A community dining experience connecting people through affordable themed meals.",
+                    step: "Plan a small pilot gathering and survey potential guests."
+                }
+            ],
+            education: [
+                {
+                    title: "Next Gen Founders",
+                    description: "Interactive workshops that introduce young people to entrepreneurship and business basics.",
+                    step: "Create a 30-minute workshop outline and find a small group to test it."
+                },
+                {
+                    title: "Skill Share Society",
+                    description: "A peer-learning community where members teach one another practical skills.",
+                    step: "Choose one skill and host a free introductory session."
+                }
+            ]
+        };
+
+        const budgetAdvice = {
+            low: "Start with a simple prototype, free social media marketing, and pre-orders or small test batches.",
+            medium: "Test a small product collection, create basic branding, and use customer feedback before scaling.",
+            high: "Develop a polished pilot, invest in quality materials, and test a focused launch campaign."
+        };
+
+        const audienceNames = {
+            students: "College students",
+            young: "Young entrepreneurs",
+            families: "Families",
+            professionals: "Working professionals"
+        };
+
+        function generateIdea() {
+            const category = document.getElementById("category").value;
+            const audience = document.getElementById("audience").value;
+            const budget = document.getElementById("budget").value;
+
+            const options = ideas[category];
+            const idea = options[Math.floor(Math.random() * options.length)];
+
+            document.getElementById("ideaTitle").textContent = idea.title;
+            document.getElementById("ideaDescription").textContent = idea.description;
+            document.getElementById("ideaAudience").textContent = audienceNames[audience];
+            document.getElementById("ideaBudget").textContent = budgetAdvice[budget];
+            document.getElementById("ideaStep").textContent = idea.step;
+
+            document.getElementById("result").style.display = "block";
+            document.getElementById("result").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    </script>
+</body>
+</html>
